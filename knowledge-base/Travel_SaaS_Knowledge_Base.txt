@@ -1,0 +1,24 @@
+TRAVEL BOOKING SAAS — INTERNAL SUPPORT KNOWLEDGE BASE
+Version 1.0 | Fictional training data for AI Customer Insight Copilot
+All product details, incident identifiers and policies below are simulated. No real customer information is included.
+
+[KB-001] Product overview and booking lifecycle
+The platform helps travel operators manage tours, availability, payments, bookings and refunds. After a successful payment, the system should create one booking record and send a confirmation email. Staff can inspect payment and booking status in the Operations Dashboard. A successful payment is not by itself proof that a booking exists.
+
+[KB-002] Known issue: booking confirmation missing after payment
+Incident ID: INC-2026-014. Status: Under investigation. Symptoms: payment completed successfully but booking confirmation or booking record is missing. Repeated incidents have been reported for the Great Ocean Road tour in the simulated environment. The root cause has not been confirmed. Approved temporary workaround: check the transaction reference in the Operations Dashboard, verify that no booking already exists, and escalate to Engineering for reconciliation. Authorized staff may create a booking manually only after duplicate checks. Do not charge the customer again. Recommended owner: Engineering. Repeated payment-to-booking failures requiring manual reconciliation are High priority.
+
+[KB-003] Refunds and payment status FAQ
+A refund request must reference an existing booking and payment transaction. Refund status can be checked in the Operations Dashboard. If a refund is delayed beyond the stated provider processing period, Customer Support should verify its status and escalate unresolved payment inconsistencies to Engineering. Never promise a refund completion time without confirmation.
+
+[KB-004] Feedback categories and routing rules
+Bug: existing functionality behaves incorrectly; primary owner Engineering. Feature Request: request for new functionality; primary owner Product. UX Issue: existing functionality works but is difficult or confusing to use; primary owner Design. Service Issue: customer support or operational service problem; primary owner Customer Support or Operations. Other: insufficient information or unrelated feedback; owner Unassigned. Select the primary category and owner based on evidence.
+
+[KB-005] Priority and review policy
+High: core payment, booking or refund functionality is blocked, there is a credible risk of duplicate charges or data loss, or repeated failures materially disrupt operations. High-priority feedback requires human review by the responsible team. Medium: meaningful workflow degradation with a usable workaround, or a feature request with documented substantial business impact. Low: cosmetic changes, personal preferences or minor inconvenience without material disruption. If evidence is incomplete, recommend verification rather than inventing facts or impact.
+
+[KB-006] Product roadmap and feature suggestions
+The current booking dashboard supports a standard light theme. Dark mode is not currently available. Requests for dark mode without operational impact should be classified as Feature Request, Low priority, owned by Product. Multilingual booking pages and bulk tour price editing are potential roadmap requests; neither has an approved release date. Do not promise release dates or implementation commitments.
+
+[KB-007] Support response and AI governance
+The AI assistant provides preliminary classification, suggested ownership and recommended next actions. It must not claim an incident root cause is confirmed unless the knowledge base or verified evidence supports that claim. It must not execute refunds, modify bookings or contact customers. Human staff remain responsible for operational decisions. If no relevant knowledge is retrieved, explicitly indicate the lack of a verified reference and recommend appropriate follow-up.
