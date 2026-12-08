@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "Bug",
+        "Feature Request",
+        "UX Issue",
+        "Service Issue",
+        "Other"
+      ],
+      "type": "string"
+    },
+    "customer_need": {
+      "description": "Underlying customer or business requirement",
+      "type": "string"
+    },
+    "pain_point": {
+      "description": "Main problem experienced by the customer",
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "type": "string"
+    },
+    "recommended_action": {
+      "description": "Brief actionable recommendation based on available evidence",
+      "type": "string"
+    },
+    "responsible_team": {
+      "enum": [
+        "Engineering",
+        "Product",
+        "Design",
+        "Customer Support",
+        "Operations",
+        "Unassigned"
+      ],
+      "type": "string"
+    },
+    "sentiment": {
+      "enum": [
+        "Positive",
+        "Neutral",
+        "Negative"
+      ],
+      "type": "string"
+    },
+    "summary": {
+      "description": "Brief factual summary of the customer feedback",
+      "type": "string"
+    }
+  },
+  "required": [
+    "summary",
+    "category",
+    "sentiment",
+    "pain_point",
+    "customer_need",
+    "priority",
+    "recommended_action",
+    "responsible_team"
+  ],
+  "type": "object"
+}

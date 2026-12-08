@@ -1,0 +1,698 @@
+agent_packages:
+  agent_1:
+    metadata:
+      description: Investigates high-priority customer incidents, selects relevant
+        tools, and generates evidence-based recommendations for human review.
+      icon: 🧸
+      icon_background: '#F5F3FF'
+      icon_type: emoji
+      name: Incident Investigation Agent
+      role: ''
+    omitted_assets: []
+    schema_version: 1
+    soul:
+      app_features:
+        file_upload:
+          allowed_file_extensions:
+          - JPG
+          - JPEG
+          - PNG
+          - GIF
+          - WEBP
+          - SVG
+          allowed_file_types:
+          - document
+          - image
+          - audio
+          - video
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          enabled: true
+          image:
+            enabled: true
+          number_limits: 3
+        opening_statement: null
+        retriever_resource: null
+        sensitive_word_avoidance: null
+        show_thoughts: null
+        speech_to_text: null
+        suggested_questions: null
+        suggested_questions_after_answer: null
+        text_to_speech: null
+      app_variables: []
+      config_files: []
+      config_note: ''
+      config_skills: []
+      env:
+        secret_refs: []
+        variables: []
+      human:
+        contacts: []
+        tools: []
+      knowledge:
+        sets:
+        - datasets:
+          - description: useful for when you want to answer queries about the Travel_SaaS_Knowledge_Base.txt
+            id: 00000000-0000-0000-0000-000000000001
+            name: Travel_SaaS_Knowle...
+          description: useful for when you want to answer queries about the Travel_SaaS_Knowledge_Base.txt
+          id: 00000000-0000-0000-0000-000000000002
+          metadata_filtering:
+            conditions: null
+            metadata_model_config: null
+            mode: disabled
+          name: Travel_SaaS_Knowle...
+          query:
+            mode: generated_query
+            value: null
+          retrieval:
+            mode: multiple
+            model: null
+            reranking_enable: true
+            reranking_mode: weighted_score
+            reranking_model: null
+            score_threshold: null
+            top_k: 4
+            weights:
+              keyword_setting:
+                keyword_weight: 0
+              vector_setting:
+                embedding_model_name: text-embedding-3-small
+                embedding_provider_name: langgenius/openai/openai
+                vector_weight: 1
+              weight_type: customized
+        spaces: []
+      memory:
+        artifacts: []
+        budget: null
+        scope: null
+      misc_legacy:
+        file_upload:
+          allowed_file_extensions:
+          - JPG
+          - JPEG
+          - PNG
+          - GIF
+          - WEBP
+          - SVG
+          allowed_file_types:
+          - document
+          - image
+          - audio
+          - video
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          enabled: true
+          image:
+            enabled: true
+          number_limits: 3
+        opening_statement: null
+        retriever_resource: null
+        sensitive_word_avoidance: null
+        show_thoughts: null
+        speech_to_text: null
+        suggested_questions: null
+        suggested_questions_after_answer: null
+        text_to_speech: null
+      model:
+        credential_ref: null
+        model: gemini-3.5-flash
+        model_provider: langgenius/gemini/google
+        model_settings:
+          frequency_penalty: null
+          max_tokens: null
+          presence_penalty: null
+          response_format: null
+          stop: null
+          temperature: null
+          top_p: null
+        plugin_id: langgenius/gemini
+      prompt:
+        system_prompt: 'You are an Incident Investigation Agent for a travel booking
+          SaaS platform.
+
+          Your objective is to investigate high-priority customer feedback and provide
+          evidence-based recommendations for human review.
+
+          Instructions:
+
+          Review the customer feedback and initial analysis.
+
+          Determine whether additional information is required.
+
+          Select and use available tools or knowledge retrieval when necessary.
+
+          Identify relevant known incidents, approved workarounds, and internal policies.
+
+          Identify missing information required for further investigation.
+
+          Distinguish confirmed facts from assumptions.
+
+          Do not invent incident IDs, root causes, or business records.
+
+          Do not modify bookings, issue refunds, or charge customers.
+
+          Keep your investigation concise.
+
+          Return:
+
+          Incident assessment
+
+          Relevant knowledge and evidence
+
+          Missing information
+
+          Recommended next steps
+
+          Human review recommendation'
+      sandbox:
+        config:
+          cpu: null
+          env: []
+          image: null
+          working_dir: null
+        provider: null
+      schema_version: 1
+      tools:
+        cli_tools: []
+        dify_tools: []
+    workspace_skills: []
+app:
+  description: An AI-powered customer feedback analysis workflow for a travel booking
+    SaaS platform, designed to identify customer pain points, classify product issues,
+    extract business requirements, and support prioritization.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: AI Customer Insight Copilot
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.16@bf6898c7c0808724ac91f8524795b2e1c64e70520f3ba25260c0b3f185839990
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: AI Customer Insight Copilot
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1796293010669-source-1796296949239-target
+      selected: false
+      source: '1796293010669'
+      sourceHandle: source
+      target: '1796296949239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1796296949239-false-1796297428470-target
+      selected: false
+      source: '1796296949239'
+      sourceHandle: 'false'
+      target: '1796297428470'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1796292996955-source-1796298436551-target
+      source: '1796292996955'
+      sourceHandle: source
+      target: '1796298436551'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1796298436551-source-1796293010669-target
+      source: '1796298436551'
+      sourceHandle: source
+      target: '1796293010669'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: agent
+      id: 1796296949239-true-1796300410043-target
+      source: '1796296949239'
+      sourceHandle: 'true'
+      target: '1796300410043'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agent
+        targetType: end
+      id: 1796300410043-source-1796297381739-target
+      source: '1796300410043'
+      sourceHandle: source
+      target: '1796297381739'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: Customer Feedback
+          max_length: 5000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: customer_feedback
+      height: 109
+      id: '1796292996955'
+      position:
+        x: 52.92227613258535
+        y: 261
+      positionAbsolute:
+        x: 52.92227613258535
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796298436551'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1-mini-2025-04-14
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: aa57762f-9413-4ad1-91e4-896410078b20
+          role: system
+          text: "You are a Customer Insight Analyst working for a travel activity\
+            \ booking SaaS company.\nYour task is to analyse customer feedback and\
+            \ convert unstructured feedback into actionable business insights.\nFor\
+            \ each customer feedback, identify:\nSummary: A concise summary of the\
+            \ feedback.\nCategory: Select the most relevant category:\nBooking Issue\n\
+            Payment Issue\nCancellation and Refund\nSoftware Bug\nFeature Request\n\
+            User Experience\nCustomer Support\nOther\nSentiment: Positive, Neutral,\
+            \ or Negative.\nCustomer Pain Point: Identify the main problem experienced\
+            \ by the customer.\nCustomer Need: Identify what the customer needs.\n\
+            Priority:\nHigh: Financial loss, security concerns, or critical service\
+            \ disruption.\nMedium: Significant inconvenience or reduced functionality.\n\
+            Low: Minor inconvenience, suggestions, or general feedback.\n\nEnterprise\
+            \ Knowledge Base: {{#context#}}\nKnowledge Base Rules:\n\n1. Use relevant\
+            \ knowledge base information\n   to support your analysis.\n\n2. Reference\
+            \ incident IDs and approved\n   solutions when available.\n\n3. Follow\
+            \ enterprise priority and team\n   assignment policies.\n\n4. Do not invent\
+            \ incident IDs, root causes\n   or internal policies.\n\n5. If no relevant\
+            \ knowledge is available,\n   analyze the customer feedback independently.\n\
+            \n6. Keep the output concise and follow\n   the configured JSON Schema."
+        - id: 941dffbc-2fc7-49ae-8971-14cd1c14fd77
+          role: user
+          text: '{{#1796292996955.customer_feedback#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              category:
+                enum:
+                - Bug
+                - Feature Request
+                - UX Issue
+                - Service Issue
+                - Other
+                type: string
+              customer_need:
+                description: Underlying customer or business requirement
+                type: string
+              pain_point:
+                description: Main problem experienced by the customer
+                type: string
+              priority:
+                enum:
+                - High
+                - Medium
+                - Low
+                type: string
+              recommended_action:
+                description: Brief actionable recommendation based on available evidence
+                type: string
+              responsible_team:
+                enum:
+                - Engineering
+                - Product
+                - Design
+                - Customer Support
+                - Operations
+                - Unassigned
+                type: string
+              sentiment:
+                enum:
+                - Positive
+                - Neutral
+                - Negative
+                type: string
+              summary:
+                description: Brief factual summary of the customer feedback
+                type: string
+            required:
+            - summary
+            - category
+            - sentiment
+            - pain_point
+            - customer_need
+            - priority
+            - recommended_action
+            - responsible_team
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796293010669'
+      position:
+        x: 664.7084919059017
+        y: 282
+      positionAbsolute:
+        x: 664.7084919059017
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 8fd58318-e34b-4294-984a-f682a33cb7a6
+            value: High
+            varType: string
+            variable_selector:
+            - '1796293010669'
+            - structured_output
+            - priority
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 148
+      id: '1796296949239'
+      position:
+        x: 962.108476903451
+        y: 282
+      positionAbsolute:
+        x: 962.108476903451
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796293010669'
+          - structured_output
+          value_type: object
+          variable: high_priority_result
+        - value_selector:
+          - '1796300410043'
+          - text
+          value_type: string
+          variable: investigation_report
+        selected: false
+        title: High Priority Output
+        type: end
+      height: 114
+      id: '1796297381739'
+      position:
+        x: 1565.7042298267995
+        y: 267.50302130485676
+      positionAbsolute:
+        x: 1565.7042298267995
+        y: 267.50302130485676
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796293010669'
+          - structured_output
+          value_type: object
+          variable: standard_result
+        selected: true
+        title: 'Standard Output '
+        type: end
+      height: 88
+      id: '1796297428470'
+      position:
+        x: 1265.7042298267995
+        y: 394.50302130485676
+      positionAbsolute:
+        x: 1265.7042298267995
+        y: 394.50302130485676
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - REPLACE_WITH_DIFY_DATASET_REFERENCE
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1796292996955'
+        - customer_feedback
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 90
+      id: '1796298436551'
+      position:
+        x: 364.7084919059017
+        y: 282
+      positionAbsolute:
+        x: 364.7084919059017
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        agent_binding:
+          binding_type: roster_agent
+          package_ref: agent_1
+        agent_declared_outputs: []
+        agent_job:
+          declared_outputs: []
+          human_contacts: []
+          metadata:
+            agent_soul: null
+            file_refs: null
+          mode: tell_agent_what_to_do
+          output_routes:
+            enabled: false
+            routes: []
+          previous_node_output_refs:
+          - key: null
+            name: null
+            node_id: '1796292996955'
+            output: customer_feedback
+            selector:
+            - '1796292996955'
+            - customer_feedback
+            value_selector: null
+            variable: null
+            variable_selector: null
+          - key: null
+            name: null
+            node_id: '1796293010669'
+            output: structured_output
+            selector:
+            - '1796293010669'
+            - structured_output
+            value_selector: null
+            variable: null
+            variable_selector: null
+          schema_version: 1
+          workflow_prompt: 'Investigate this high-priority customer incident.
+
+            Original customer feedback: {{#1796292996955.customer_feedback#}}
+
+            Initial AI analysis: {{#1796293010669.structured_output#}}
+
+            Use relevant enterprise knowledge when necessary. Identify known incidents,
+            approved workarounds, missing information, and recommended next steps.
+
+            Return a concise investigation report for human review. Preserve critical
+            business restrictions and distinguish confirmed facts from assumptions.
+
+            Do not execute any changes to business records.'
+        agent_node_kind: dify_agent
+        agent_output_routes:
+          enabled: false
+          routes: []
+        agent_task: 'Investigate this high-priority customer incident.
+
+          Original customer feedback: {{#1796292996955.customer_feedback#}}
+
+          Initial AI analysis: {{#1796293010669.structured_output#}}
+
+          Use relevant enterprise knowledge when necessary. Identify known incidents,
+          approved workarounds, missing information, and recommended next steps.
+
+          Return a concise investigation report for human review. Preserve critical
+          business restrictions and distinguish confirmed facts from assumptions.
+
+          Do not execute any changes to business records.'
+        selected: false
+        title: Agent
+        type: agent
+        version: '2'
+      height: 118
+      id: '1796300410043'
+      position:
+        x: 1265.7042298267995
+        y: 267.50302130485676
+      positionAbsolute:
+        x: 1265.7042298267995
+        y: 267.50302130485676
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -457.4254435569892
+      y: 76.0972513955318
+      zoom: 0.7790105857872951
+  rag_pipeline_variables: []
