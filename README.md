@@ -35,11 +35,17 @@ An AI-powered workflow that:
 
 ## Workflow Design
 
-Customer Feedback
-→ LLM Analysis
-→ Knowledge Retrieval
-→ Structured Output
-→ Classification and Recommendations
+```mermaid
+flowchart TD
+    A[Customer Feedback] --> B[Knowledge Retrieval]
+    B --> C[LLM Structured Analysis]
+    C --> D{High Priority?}
+    D -->|Yes| E[Investigation Agent]
+    E --> F[High Priority Output and Review Recommendation]
+    D -->|No| G[Standard Output]
+```
+
+This diagram is reconstructed from historical project notes; exact configuration awaits verification against the original Dify export.
 
 ## Testing and Validation
 
@@ -55,7 +61,7 @@ The testing focused on output consistency, knowledge retrieval relevance, and al
 
 Early-stage personal proof of concept.
 
-The initial Dify prototype has been built and tested using simulated data. Workflow exports, technical documentation, and demonstration materials are being prepared for this repository.
+The initial Dify prototype has been built and tested using simulated data. The original business requirements and synthetic knowledge base, reconstructed technical documentation, and historical test observations are archived in this repository. The original Dify workflow export and reproducible demonstration evidence are still pending.
 
 This project is not a production system and does not contain real customer data.
 
@@ -76,3 +82,13 @@ This project is not a production system and does not contain real customer data.
 - System integration
 - Functional testing
 - Reliable AI solution delivery
+
+## Repository Documentation
+
+- [Original Phase 0 Business Requirements](docs/requirements/phase-0-brd.md) (Chinese)
+- [Architecture and recovered configuration](docs/architecture.md)
+- [Synthetic knowledge base](knowledge-base/Travel_SaaS_Knowledge_Base.txt)
+- [Historical validation record](tests/validation-record.md)
+- [Roadmap and outstanding verification](docs/roadmap.md)
+
+The historical validation record distinguishes reported observations from reproducible test evidence. This prototype was developed with AI-assisted guidance.
