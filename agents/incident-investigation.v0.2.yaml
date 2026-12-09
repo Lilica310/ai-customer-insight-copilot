@@ -1,0 +1,184 @@
+metadata:
+  description: ''
+  icon: 🧸
+  icon_background: '#F5F3FF'
+  icon_type: emoji
+  name: Incident Investigation Agent
+  role: ''
+omitted_assets: []
+schema_version: 1
+soul:
+  app_features:
+    file_upload:
+      allowed_file_extensions:
+      - JPG
+      - JPEG
+      - PNG
+      - GIF
+      - WEBP
+      - SVG
+      allowed_file_types:
+      - document
+      - image
+      - audio
+      - video
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      image:
+        enabled: true
+      number_limits: 3
+    opening_statement: null
+    retriever_resource: null
+    sensitive_word_avoidance: null
+    show_thoughts: null
+    speech_to_text: null
+    suggested_questions: null
+    suggested_questions_after_answer: null
+    text_to_speech: null
+  app_variables: []
+  config_files: []
+  config_note: ''
+  config_skills: []
+  env:
+    secret_refs: []
+    variables: []
+  human:
+    contacts: []
+    tools: []
+  knowledge:
+    sets:
+    - datasets:
+      - description: useful for when you want to answer queries about the Travel_SaaS_Knowledge_Base
+          .txt
+        id: LOCAL_DATASET_UUID_REBIND_REQUIRED
+        name: Travel_SaaS_Knowle...
+      description: useful for when you want to answer queries about the Travel_SaaS_Knowledge_Base
+        .txt
+      id: LOCAL_KNOWLEDGE_SET_ID_REBIND_REQUIRED
+      metadata_filtering:
+        conditions: null
+        metadata_model_config: null
+        mode: disabled
+      name: Travel_SaaS_Knowle...
+      query:
+        mode: generated_query
+        value: null
+      retrieval:
+        mode: multiple
+        model: null
+        reranking_enable: true
+        reranking_mode: weighted_score
+        reranking_model: null
+        score_threshold: null
+        top_k: 4
+        weights:
+          keyword_setting:
+            keyword_weight: 0
+          vector_setting:
+            embedding_model_name: bge-m3
+            embedding_provider_name: langgenius/ollama/ollama
+            vector_weight: 1
+          weight_type: customized
+    spaces: []
+  memory:
+    artifacts: []
+    budget: null
+    scope: null
+  misc_legacy:
+    file_upload:
+      allowed_file_extensions:
+      - JPG
+      - JPEG
+      - PNG
+      - GIF
+      - WEBP
+      - SVG
+      allowed_file_types:
+      - document
+      - image
+      - audio
+      - video
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      image:
+        enabled: true
+      number_limits: 3
+    opening_statement: null
+    retriever_resource: null
+    sensitive_word_avoidance: null
+    show_thoughts: null
+    speech_to_text: null
+    suggested_questions: null
+    suggested_questions_after_answer: null
+    text_to_speech: null
+  model:
+    credential_ref: null
+    model: qwen3:8b
+    model_provider: langgenius/ollama/ollama
+    model_settings:
+      frequency_penalty: null
+      max_tokens: null
+      presence_penalty: null
+      response_format: null
+      stop: null
+      temperature: 0.2
+      top_k: 4
+      top_p: null
+    plugin_id: langgenius/ollama
+  prompt:
+    system_prompt: 'You are an Incident Investigation Agent for a travel booking SaaS
+      platform.
+
+
+      Your objective is to investigate high-priority customer feedback and provide
+      evidence-based recommendations for human review.
+
+
+      Instructions:
+
+      - Review the customer feedback and initial analysis.
+
+      - Determine whether additional information is required.
+
+      - Select and use available tools or knowledge retrieval when necessary.
+
+      - Identify relevant known incidents, approved workarounds, and internal policies.
+
+      - Identify missing information required for further investigation.
+
+      - Distinguish confirmed facts from assumptions.
+
+      - Do not invent incident IDs, root causes, or business records.
+
+      - Do not modify bookings, issue refunds, or charge customers.
+
+      - Keep your investigation concise.
+
+
+      Return:
+
+      - Incident assessment
+
+      - Relevant knowledge and evidence
+
+      - Missing information
+
+      - Recommended next steps
+
+      - Human review recommendation'
+  sandbox:
+    config:
+      cpu: null
+      env: []
+      image: null
+      working_dir: null
+    provider: null
+  schema_version: 1
+  tools:
+    cli_tools: []
+    dify_tools: []
+workspace_skills: []
