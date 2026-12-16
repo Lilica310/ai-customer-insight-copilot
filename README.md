@@ -1,5 +1,7 @@
 # AI Customer Insight Copilot
 
+> **Project status: Local prototype implemented and tested; repository synchronization in progress.** The latest Dify workflow configuration and validation materials have not yet been fully uploaded. The repository documents a personal proof of concept, not a production deployment.
+
 ## Project Overview
 
 A personal proof-of-concept AI application designed to automate customer feedback analysis for a simulated travel-booking SaaS platform.
@@ -59,9 +61,9 @@ The testing focused on output consistency, knowledge retrieval relevance, and al
 
 ## Project Status
 
-Early-stage personal proof of concept.
+Local proof of concept implemented and tested with simulated data; repository synchronization is in progress.
 
-The initial Dify prototype has been built and tested using simulated data. The original business requirements and synthetic knowledge base, reconstructed technical documentation, and historical test observations are archived in this repository. The original Dify workflow export and reproducible demonstration evidence are still pending.
+This repository contains business requirements, a synthetic knowledge base, prompts, schemas, reconstructed technical documentation, and initial test observations. The latest local Dify workflow configuration, original workflow export, and additional reproducible validation evidence have not yet been fully synchronized to GitHub.
 
 This project is not a production system and does not contain real customer data.
 
