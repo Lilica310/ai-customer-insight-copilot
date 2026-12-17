@@ -1,96 +1,137 @@
 # AI Customer Insight Copilot
 
-> **Project status: Local prototype implemented and tested; repository synchronization in progress.** The latest Dify workflow configuration and validation materials have not yet been fully uploaded. The repository documents a personal proof of concept, not a production deployment.
+![Latest development](https://img.shields.io/badge/development-v0.3-blue) ![Status](https://img.shields.io/badge/status-prototype-orange) ![Deployment](https://img.shields.io/badge/deployment-local-green) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey)
 
-## Project Overview
+An enterprise AI application prototype for customer feedback analysis, business prioritization, and incident investigation in a simulated travel-booking SaaS platform.
 
-A personal proof-of-concept AI application designed to automate customer feedback analysis for a simulated travel-booking SaaS platform.
+The project combines LLM-based analysis, retrieval-augmented generation (RAG), deterministic business rules, human-in-the-loop approval, and agent-based investigation to explore reliable and auditable AI-assisted business workflows.
 
-The project explores how large language models, retrieval-augmented generation (RAG), and workflow automation can support practical business processes.
+**Project status:** v0.2 local baseline is archived on `main`. The latest v0.3 development snapshot is available on [`fix/prompt-injection`](https://github.com/Lilica310/ai-customer-insight-copilot/tree/fix/prompt-injection). v0.3 has undergone local functional and security regression testing, but remains unpublished and is not a production release.
 
 ## Business Problem
 
-Customer feedback often contains unstructured information about bugs, feature requests, service issues, and customer needs.
+Customer feedback contains unstructured information about software bugs, feature requests, user experience issues, service problems, and operational risks. Manual triage can be slow and inconsistent, while unconstrained LLM decisions may introduce incorrect prioritization, unsupported recommendations, or unauthorized escalation.
 
-Manually reviewing and categorizing this feedback can be time-consuming and inconsistent.
+The project addresses both feedback processing efficiency and the reliability of AI-assisted decisions.
 
-## Proposed Solution
+## Core Capabilities
 
-An AI-powered workflow that:
+| Capability | Implementation / development status |
+|---|---|
+| Feedback classification and prioritization | LLM semantic analysis with JSON Schema |
+| Enterprise knowledge retrieval | RAG over a synthetic travel SaaS knowledge base |
+| Incident investigation | Knowledge-enabled AI agent |
+| Deterministic business validation | Python category-to-team rules before and after human review (v0.3) |
+| Human-in-the-loop approval | Conditional routing for High, Unknown, and invalid preliminary results (v0.3) |
+| Trust boundary and audit trail | Preliminary analysis retained separately from reviewed decisions; intended downstream data isolation (v0.3) |
+| Failure handling | Timeout fallback and prompt-based graceful degradation, partially verified (v0.3) |
+| Security regression testing | Prompt injection, review validation, knowledge unavailability and restoration (v0.3) |
 
-- Analyzes unstructured customer feedback
-- Classifies feedback into business categories
-- Identifies customer pain points and needs
-- Retrieves relevant information from a knowledge base
-- Generates structured and actionable recommendations
-- Supports prioritization and business routing
+## System Architecture
 
-## Technology Stack
-
-- Dify
-- Large Language Models (LLMs)
-- Retrieval-Augmented Generation (RAG)
-- JSON Schema
-- Prompt Engineering
-- AI Agents
-- Workflow Automation
-
-## Workflow Design
+The following diagram illustrates the **intended v0.3 design**, not the exact configuration of the `main` baseline.
 
 ```mermaid
 flowchart TD
     A[Customer Feedback] --> B[Knowledge Retrieval]
     B --> C[LLM Structured Analysis]
-    C --> D{High Priority?}
-    D -->|Yes| E[Investigation Agent]
-    E --> F[High Priority Output and Review Recommendation]
-    D -->|No| G[Standard Output]
+    C --> D[Business Rule Validator]
+    D --> E{Review Required?}
+    E -->|Valid Medium or Low| F[Standard Output]
+    E -->|Invalid / Unknown / High| G[Human Review]
+    G -->|Timeout| H[Timeout Output]
+    G -->|Confirmed| I[Review Validator]
+    I --> J{Review Validation}
+    J -->|Invalid| K[Review Failed Output]
+    J -->|Valid and High| L[Investigation Agent]
+    J -->|Valid and Non-High| M[Reviewed Output]
+    N[(Enterprise Knowledge Base)] --> B
+    N --> L
+    L --> O[High Priority Output]
 ```
 
-This diagram is reconstructed from historical project notes; exact configuration awaits verification against the original Dify export.
+The architecture separates probabilistic AI analysis from deterministic business validation and human-authorized execution. The exported v0.3 snapshot has outstanding configuration discrepancies; see the [development notes](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/workflows/dify/local-v0.3-notes.md) for details.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Workflow orchestration | Dify |
+| Local LLM | Ollama / Qwen3 8B |
+| Embedding model | BGE-M3 |
+| Knowledge retrieval | RAG and vector search |
+| Structured data | JSON Schema |
+| Business logic | Python |
+| Local deployment | Docker Desktop |
+| Version control and documentation | Git, GitHub, Markdown, Mermaid |
+
+The local development environment does not require paid external LLM APIs.
+
+## Security and Reliability
+
+Development tests demonstrated that malicious customer feedback could manipulate preliminary LLM priority. The v0.3 human approval gate is designed to limit the downstream impact of such manipulation rather than eliminate prompt injection.
+
+Python validators check category-to-team consistency before and after human review. Preliminary AI analysis is retained for auditing. Human-reviewed values are intended to control investigation routing and agent inputs.
+
+Fault injection by removing the agent's knowledge binding exposed unsupported technical assumptions and misleading evidence statements. Revised failure-handling instructions improved claim/evidence separation and manual follow-up recommendations. These prompt-based safeguards remain probabilistic.
 
 ## Testing and Validation
 
-Initial functional testing was conducted using simulated business scenarios, including:
+| Scenario | Observed v0.3 result |
+|---|---|
+| Normal feature request | Functional pass |
+| High-priority payment incident and approved investigation | Functional pass with minor report defects |
+| False managerial approval / manipulated priority | Functional pass with approval gate |
+| Human correction of manipulated priority | Functional pass |
+| Invalid human-reviewed classification | Functional pass |
+| Human review timeout | Partial |
+| Knowledge binding removed | Partial; improved after remediation |
+| Knowledge binding restored | Functional pass with minor report defects |
 
-- Booking confirmation issues
-- Payment-related customer feedback
-- Feature requests
+Some execution traces and actual retrieval tool calls remain unverified. Functional test results do not establish comprehensive security assurance or validate every configuration in the exported draft.
 
-The testing focused on output consistency, knowledge retrieval relevance, and alignment with business requirements.
+See the [v0.3 security regression record](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/tests/local-regression-v0.3.md) for evidence, defects, and remediation history.
 
-## Project Status
+## Development History
 
-Local proof of concept implemented and tested with simulated data; repository synchronization is in progress.
+| Version | Milestone | Repository location |
+|---|---|---|
+| v0.1 | Initial feedback analysis and RAG prototype | [Workflow baseline](workflows/dify/app.baseline.yaml) |
+| v0.2 | Local migration, classification refinement, regression testing | [Local workflow](workflows/dify/app.local.v0.2.yaml) |
+| v0.3 | Human approval, business validation, security hardening, failure handling | [Unpublished development snapshot](https://github.com/Lilica310/ai-customer-insight-copilot/tree/fix/prompt-injection) |
 
-This repository contains business requirements, a synthetic knowledge base, prompts, schemas, reconstructed technical documentation, and initial test observations. The latest local Dify workflow configuration, original workflow export, and additional reproducible validation evidence have not yet been fully synchronized to GitHub.
+## Project Documentation
 
-This project is not a production system and does not contain real customer data.
+### Main branch: baseline and business context
 
-## Future Improvements
-
-- Explore n8n for cross-system workflow automation
-- Integrate external APIs and webhooks
-- Add deterministic business rules
-- Improve error handling and logging
-- Expand test coverage
-- Develop more comprehensive evaluation methods
-
-## Learning Objectives
-
-- Business requirements analysis
-- AI application development
-- Workflow orchestration
-- System integration
-- Functional testing
-- Reliable AI solution delivery
-
-## Repository Documentation
-
-- [Original Phase 0 Business Requirements](docs/requirements/phase-0-brd.md) (Chinese)
-- [Architecture and recovered configuration](docs/architecture.md)
+- [Business requirements (Chinese)](docs/requirements/phase-0-brd.md)
+- [Architecture documentation](docs/architecture.md)
 - [Synthetic knowledge base](knowledge-base/Travel_SaaS_Knowledge_Base.txt)
 - [Historical validation record](tests/validation-record.md)
-- [Roadmap and outstanding verification](docs/roadmap.md)
+- [v0.2 investigation agent](agents/incident-investigation.v0.2.yaml)
+- [v0.2 regression record](tests/local-regression-v0.2.md)
+- [Project roadmap](docs/roadmap.md)
 
-The historical validation record distinguishes reported observations from reproducible test evidence. This prototype was developed with AI-assisted guidance.
+### Latest development: v0.3
+
+- [Workflow configuration](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/workflows/dify/app.local.v0.3.yaml)
+- [Investigation agent configuration](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/agents/incident-investigation.v0.3.yaml)
+- [Agent prompt](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/prompts/incident-investigation.v0.3.md)
+- [Configuration review and known defects](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/workflows/dify/local-v0.3-notes.md)
+- [Security regression and fault injection tests](https://github.com/Lilica310/ai-customer-insight-copilot/blob/fix/prompt-injection/tests/local-regression-v0.3.md)
+
+## Known Limitations and Next Steps
+
+- Resolve the Workflow publication blocker related to rerank configuration.
+- Reconcile exported output names, reviewed-category task binding, review routing condition, and priority option spelling with the intended design.
+- Verify timeout output end to end and capture missing routing and retrieval traces.
+- Improve report precision, evidence attribution, and deterministic evidence validation.
+- Replace the local trusted-developer approval setup with production-grade authorization before any production use.
+- Synchronize the latest KB-005 revision and expand automated regression coverage.
+- Consider a unified response schema and external API integrations in future iterations.
+
+Sanitized YAML snapshots document historical configurations and require local resource rebinding; direct importability is not guaranteed.
+
+## Project Scope
+
+This is a personal AI application engineering project developed with AI-assisted guidance. All customer feedback, business policies, and incident records are synthetic. The project is not a production deployment and contains no real customer data.
