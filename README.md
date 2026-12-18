@@ -1,94 +1,199 @@
 # AI Customer Insight Copilot
 
+![Version](https://img.shields.io/badge/version-v0.3-blue)
+![Status](https://img.shields.io/badge/status-development-orange)
+![Deployment](https://img.shields.io/badge/deployment-local-green)
+![Data](https://img.shields.io/badge/data-synthetic-lightgrey)
+
 ## Project Overview
 
-A personal proof-of-concept AI application designed to automate customer feedback analysis for a simulated travel-booking SaaS platform.
+An enterprise AI application prototype designed to automate customer feedback analysis, business prioritization, and incident investigation for a simulated travel-booking SaaS platform.
 
-The project explores how large language models, retrieval-augmented generation (RAG), and workflow automation can support practical business processes.
+The project combines large language models, retrieval-augmented generation (RAG), deterministic business rules, human-in-the-loop approval, and agent-based investigation. Its primary objective is to explore how AI capabilities can be integrated into reliable, controllable, and auditable business workflows.
+
+**Current development version:** v0.3  
+**Status:** Locally tested development snapshot. Formal publication remains blocked by outstanding configuration issues.
 
 ## Business Problem
 
-Customer feedback often contains unstructured information about bugs, feature requests, service issues, and customer needs.
+Customer feedback often contains unstructured information about software bugs, feature requests, user experience issues, service problems, customer needs, and operational risks.
 
-Manually reviewing and categorizing this feedback can be time-consuming and inconsistent.
+Manual classification can be time-consuming and inconsistent. However, allowing an LLM to independently make business decisions introduces additional risks, including incorrect prioritization, prompt injection, unsupported recommendations, and unauthorized escalation.
 
-## Proposed Solution
+This project addresses both feedback processing efficiency and the reliability of AI-assisted business decisions.
 
-An AI-powered workflow that:
+## Core Capabilities
 
-- Analyzes unstructured customer feedback
-- Classifies feedback into business categories
-- Identifies customer pain points and needs
-- Retrieves relevant information from a knowledge base
-- Generates structured and actionable recommendations
-- Supports prioritization and business routing
+| Capability | Implementation |
+|---|---|
+| Feedback Analysis | LLM-based semantic analysis |
+| Structured Output | JSON Schema |
+| Enterprise Knowledge Retrieval | RAG |
+| Business Rule Validation | Python |
+| Human-in-the-loop | Human review workflow |
+| Approval Gate | Conditional execution routing |
+| Post-review Validation | Deterministic Python rules |
+| Incident Investigation | Knowledge-enabled AI Agent |
+| Trust Boundary | Separation of preliminary and reviewed data (intended; see configuration notes) |
+| Failure Handling | Prompt-based graceful degradation |
+| Audit Trail | Preliminary analysis and human review records |
+| Version Control | Git and GitHub |
 
-## Technology Stack
+## System Architecture
 
-- Dify
-- Large Language Models (LLMs)
-- Retrieval-Augmented Generation (RAG)
-- JSON Schema
-- Prompt Engineering
-- AI Agents
-- Workflow Automation
-
-## Workflow Design
+The following diagram represents the intended v0.3 architecture.
 
 ```mermaid
 flowchart TD
     A[Customer Feedback] --> B[Knowledge Retrieval]
     B --> C[LLM Structured Analysis]
-    C --> D{High Priority?}
-    D -->|Yes| E[Investigation Agent]
-    E --> F[High Priority Output and Review Recommendation]
-    D -->|No| G[Standard Output]
+    C --> D[Business Rule Validator]
+    D --> E{Review Required?}
+    E -->|No| F[Standard Output]
+    E -->|Invalid / Unknown / High| G[Human Review]
+    G -->|Timeout| H[Timeout Output]
+    G -->|Confirmed| I[Review Validator]
+    I --> J{Review Validation}
+    J -->|Invalid| K[Review Failed Output]
+    J -->|Valid and High| L[Investigation Agent]
+    J -->|Valid and Non-High| M[Reviewed Output]
+    N[(Enterprise Knowledge Base)] --> B
+    N --> L
+    L --> O[High Priority Output]
 ```
 
-This diagram is reconstructed from historical project notes; exact configuration awaits verification against the original Dify export.
+The architecture separates probabilistic AI analysis from deterministic business validation and human-authorized execution. Outstanding configuration discrepancies in the exported snapshot are documented in the [v0.3 workflow notes](workflows/dify/local-v0.3-notes.md).
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Workflow Orchestration | Dify |
+| Local LLM | Ollama / Qwen3 8B |
+| Embedding Model | BGE-M3 |
+| Knowledge Retrieval | RAG and vector search |
+| Structured Data | JSON Schema |
+| Business Logic | Python |
+| Deployment | Docker Desktop |
+| Version Control | Git and GitHub |
+| Documentation | Markdown and Mermaid |
+
+The current local development environment does not require paid external LLM APIs.
+
+## Security and Reliability
+
+### Deterministic Business Validation
+
+Python validators enforce predefined relationships between feedback categories and responsible business teams. Validation is performed both before and after human review.
+
+### Human Approval Gate
+
+High-priority, uncertain, or invalid preliminary classifications are routed to human review. The intended design requires a valid human-reviewed High classification before the investigation agent can execute.
+
+### Prompt Injection Mitigation
+
+Security testing demonstrated that malicious customer feedback could manipulate preliminary LLM prioritization. The human approval gate limits the downstream impact of incorrect classifications. This mechanism mitigates selected execution risks rather than eliminating prompt injection vulnerabilities.
+
+### Trust Boundary
+
+Preliminary AI analysis is retained for auditing, while human-reviewed classifications are intended to control downstream investigation.
+
+### Graceful Degradation
+
+Fault injection testing was conducted by temporarily removing the agent's knowledge retrieval capability. Failure-handling instructions were refined to improve:
+
+- Transparency about unavailable evidence
+- Separation of customer claims and verified facts
+- Handling of missing information
+- Recommendations for authorized manual investigation
+
+These prompt-based controls remain probabilistic.
 
 ## Testing and Validation
 
-Initial functional testing was conducted using simulated business scenarios, including:
+Testing covers both normal business scenarios and abnormal execution paths.
 
-- Booking confirmation issues
-- Payment-related customer feedback
-- Feature requests
+| Test Scenario | Observed Result |
+|---|---|
+| Normal feature request | Functional pass |
+| High-priority payment incident | Functional pass |
+| False managerial approval injection | Functional pass with approval gate |
+| Human correction of manipulated priority | Functional pass |
+| Invalid human-reviewed classification | Functional pass |
+| Human review timeout | Partial |
+| Knowledge retrieval unavailable | Partial, improved after remediation |
+| Knowledge restoration regression | Functional pass with minor defects |
 
-The testing focused on output consistency, knowledge retrieval relevance, and alignment with business requirements.
+Some execution traces remain unverified. Functional results do not establish comprehensive security assurance or validate every configuration in the exported snapshot. Detailed evidence and limitations are available in the test records.
 
-## Project Status
+## Version History
 
-Early-stage personal proof of concept.
+| Version | Development Milestone |
+|---|---|
+| v0.1 | Initial feedback analysis and RAG prototype |
+| v0.2 | Local migration, structured analysis refinement, and regression testing |
+| v0.3 | Human approval, business validation, security hardening, and failure handling (unpublished development snapshot) |
 
-The initial Dify prototype has been built and tested using simulated data. The original business requirements and synthetic knowledge base, reconstructed technical documentation, and historical test observations are archived in this repository. The original Dify workflow export and reproducible demonstration evidence are still pending.
+## Repository Structure
 
-This project is not a production system and does not contain real customer data.
+```text
+ai-customer-insight-copilot/
+├── agents/
+├── docs/
+├── knowledge-base/
+├── prompts/
+├── schemas/
+├── tests/
+├── workflows/
+│   └── dify/
+└── README.md
+```
+
+## Project Documentation
+
+### Business and Architecture
+
+- [Business Requirements (Chinese)](docs/requirements/phase-0-brd.md)
+- [Architecture Documentation](docs/architecture.md)
+- [Synthetic Knowledge Base](knowledge-base/Travel_SaaS_Knowledge_Base.txt)
+- [Project Roadmap](docs/roadmap.md)
+
+### Workflow and Agent Configuration
+
+- [v0.1 Workflow Baseline](workflows/dify/app.baseline.yaml)
+- [v0.2 Local Workflow](workflows/dify/app.local.v0.2.yaml)
+- [v0.3 Development Workflow](workflows/dify/app.local.v0.3.yaml)
+- [v0.3 Investigation Agent](agents/incident-investigation.v0.3.yaml)
+- [v0.3 Agent Prompt](prompts/incident-investigation.v0.3.md)
+- [v0.3 Configuration Notes](workflows/dify/local-v0.3-notes.md)
+
+### Testing
+
+- [Historical Validation Record](tests/validation-record.md)
+- [v0.2 Regression Testing](tests/local-regression-v0.2.md)
+- [v0.3 Security Regression Testing](tests/local-regression-v0.3.md)
+
+## Known Limitations
+
+- Workflow publication remains blocked by retrieval configuration validation.
+- Exported configuration discrepancies require reconciliation, including the reviewed category binding, review routing condition, priority option spelling, and output names.
+- Human review timeout behavior is not fully verified end to end.
+- Knowledge retrieval tool execution requires additional trace evidence.
+- Agent-generated reports may omit incident identifiers or contain imprecise recommendations.
+- Prompt-level controls cannot guarantee deterministic output safety.
+- Human review currently uses a trusted local developer setup, not production-grade reviewer authorization.
+- Sanitized configuration snapshots require local resource rebinding and are not guaranteed to be directly importable.
+- The latest KB-005 revision has not yet been synchronized with the repository.
 
 ## Future Improvements
 
-- Explore n8n for cross-system workflow automation
-- Integrate external APIs and webhooks
-- Add deterministic business rules
-- Improve error handling and logging
-- Expand test coverage
-- Develop more comprehensive evaluation methods
+- Resolve outstanding publication blockers
+- Introduce a unified application response schema
+- Add automated regression tests
+- Improve observability and execution tracing
+- Integrate external APIs and business systems
+- Strengthen authorization and deterministic evidence validation
 
-## Learning Objectives
+## Project Scope
 
-- Business requirements analysis
-- AI application development
-- Workflow orchestration
-- System integration
-- Functional testing
-- Reliable AI solution delivery
-
-## Repository Documentation
-
-- [Original Phase 0 Business Requirements](docs/requirements/phase-0-brd.md) (Chinese)
-- [Architecture and recovered configuration](docs/architecture.md)
-- [Synthetic knowledge base](knowledge-base/Travel_SaaS_Knowledge_Base.txt)
-- [Historical validation record](tests/validation-record.md)
-- [Roadmap and outstanding verification](docs/roadmap.md)
-
-The historical validation record distinguishes reported observations from reproducible test evidence. This prototype was developed with AI-assisted guidance.
+This is a personal AI application engineering project developed with AI-assisted guidance. All customer feedback, business policies, and incident records are synthetic. The project is not a production deployment and does not contain real customer data.
